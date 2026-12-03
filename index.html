@@ -1,1 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SubnetLab - IPv4 subnet calculator</title>
+  <meta name="description" content="A small offline IPv4 subnet calculator: network, broadcast, host range, binary view and subnet split.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="page">
+    <header class="head">
+      <h1>SubnetLab</h1>
+      <p class="tagline">
+        Type an address or a CIDR block. Everything is computed in your browser, nothing is sent anywhere.
+      </p>
+    </header>
 
+    <section class="search">
+      <label class="sr-only" for="cidr">IPv4 address or CIDR block</label>
+      <input id="cidr" type="text" inputmode="decimal" spellcheck="false" autocomplete="off"
+             placeholder="192.168.10.130/26" value="192.168.10.130/26" aria-describedby="hint">
+      <p id="hint" class="hint">Accepts <code>10.0.0.5/8</code>, <code>172.16.5.130/255.255.240.0</code> or <code>192.168.1.1 255.255.255.0</code>.</p>
+      <div class="examples" id="examples">
+        <button type="button" data-cidr="192.168.10.130/26">192.168.10.130/26</button>
+        <button type="button" data-cidr="10.0.0.0/8">10.0.0.0/8</button>
+        <button type="button" data-cidr="172.16.5.130/20">172.16.5.130/20</button>
+        <button type="button" data-cidr="203.0.113.42/28">203.0.113.42/28</button>
+      </div>
+      <p id="error" class="error" role="alert" hidden></p>
+    </section>
+
+    <section id="results" class="results" hidden>
+      <div class="block">
+        <h2>Subnet</h2>
+        <dl class="facts">
+          <div class="fact fact-wide">
+            <dt>Network / CIDR</dt>
+            <dd><span id="cidr-out" class="value strong"></span>
+              <button class="copy" type="button" data-copy="cidr-out" aria-label="Copy network and prefix">copy</button>
+            </dd>
+          </div>
+          <div class="fact">
+            <dt>Subnet mask</dt>
+            <dd><span id="mask" class="value"></span></dd>
+          </div>
+          <div class="fact">
+            <dt>Wildcard</dt>
+            <dd><span id="wildcard" class="value"></span></dd>
+          </div>
+          <div class="fact">
+            <dt>Network address</dt>
+            <dd><span id="network" class="value"></span></dd>
+          </div>
+          <div class="fact">
+            <dt>Broadcast</dt>
+            <dd><span id="broadcast" class="value"></span></dd>
+          </div>
+          <div class="fact">
+            <dt>Usable host range</dt>
+            <dd><span id="hosts" class="value"></span></dd>
+          </div>
+          <div class="fact">
+            <dt>Usable hosts</dt>
+            <dd><span id="usable" class="value strong"></span></dd>
+          </div>
+          <div class="fact">
+            <dt>Total addresses</dt>
+            <dd><span id="total" class="value"></span></dd>
+          </div>
+          <div class="fact">
+            <dt>Class</dt>
+            <dd><span id="class" class="value"></span></dd>
+          </div>
+          <div class="fact">
+            <dt>Range</dt>
+            <dd><span id="scope" class="value"></span></dd>
+          </div>
+        </dl>
+        <ul id="notes" class="notes" hidden></ul>
+      </div>
+
+      <div class="block">
+        <h2>Binary</h2>
+        <p class="hint">Network bits are solid, host bits are dimmed. Count the solid bits and you have the prefix.</p>
+        <div id="bits-ip" class="bits" aria-label="Address in binary"></div>
+        <div id="bits-mask" class="bits" aria-label="Mask in binary"></div>
+        <p class="legend"><span class="chip net"></span> network <span class="chip host"></span> host</p>
+      </div>
+
+      <div class="block">
+        <h2>Split into smaller subnets</h2>
+        <label class="split-label" for="split-prefix">New prefix</label>
+        <select id="split-prefix"></select>
+        <div class="table-wrap">
+          <table id="split-table">
+            <thead>
+              <tr><th>Subnet</th><th>Range</th><th>Broadcast</th><th>Usable</th></tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <p id="split-note" class="hint"></p>
+      </div>
+    </section>
+
+    <footer class="foot">
+      <span>SubnetLab &middot; one page, no dependencies, works offline.</span>
+    </footer>
+  </main>
+  <script src="subnet.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
